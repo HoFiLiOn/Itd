@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Вход | HOST CONTROL</title>
+    <style>
+        body {
+            background: #0a0e12;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-box {
+            background: #11161c;
+            border: 1px solid #2a2f36;
+            padding: 40px;
+            width: 320px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #1a2027;
+            border: 1px solid #2a2f36;
+            color: white;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            background: #2a3a4a;
+            border: none;
+            padding: 12px;
+            color: white;
+            cursor: pointer;
+        }
+        .error {
+            color: #c44;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h3>𝗛⃞+ АДМИН-ПАНЕЛЬ</h3>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+        <input type="text" name="username" placeholder="Логин" autocomplete="off">
+        <input type="password" name="password" placeholder="Пароль">
+        <button type="submit">ВОЙТИ</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Админка | HOST CONTROL</title>
+    <style>
+        body {
+            background: #0a0e12;
+            font-family: 'Inter', sans-serif;
+            color: #e0e4e8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #11161c;
+            border: 1px solid #2a2f36;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        input, textarea {
+            background: #1a2027;
+            border: 1px solid #2a2f36;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #2a3a4a;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #2a2f36;
+        }
+        .delete {
+            color: #c44;
+            text-decoration: none;
+        }
+        .logout {
+            color: #c44;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>𝗛⃞+ ПАНЕЛЬ УПРАВЛЕНИЯ</h2>
+    <a href="/admin_panel/logout" class="logout">ВЫЙТИ</a>
+
+    <div class="card">
+        <h3>➕ ДОБАВИТЬ НОВОСТЬ</h3>
+        <form method="post" action="/admin/add_news">
+            <input type="text" name="title" placeholder="Заголовок">
+            <textarea name="content" rows="4" placeholder="Текст новости"></textarea>
+            <button type="submit">ОПУБЛИКОВАТЬ</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>🔒 ДОБАВИТЬ БЛОКИРОВКУ</h3>
+        <form method="post" action="/admin/add_block">
+            <input type="text" name="name" placeholder="Название ресурса">
+            <button type="submit">ЗАБЛОКИРОВАТЬ</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>📰 НОВОСТИ</h3>
+        <table>
+            <tr><th>Заголовок</th><th>Дата</th><th></th></tr>
+            {% for n in news %}
+            <tr>
+                <td>{{ n.title }}</td>
+                <td>{{ n.date }}</td>
+                <td><a href="/admin/delete_news/{{ n.id }}" class="delete">🗑️</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>📝 ПОДПИСАВШИЕСЯ</h3>
+        <table>
+            <tr><th>Ник</th><th>ID</th><th>Дата</th></tr>
+            {% for s in signatures %}
+            <tr><td>{{ s.username }}</td><td>{{ s.user_id }}</td><td>{{ s.date }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>🚫 ЗАБЛОКИРОВАННЫЕ РЕСУРСЫ</h3>
+        <table>
+            <tr><th>Название</th><th>Дата</th><th></th></tr>
+            {% for b in blocked %}
+            <tr>
+                <td>{{ b.name }}</td>
+                <td>{{ b.date }}</td>
+                <td><a href="/admin/delete_block/{{ b.id }}" class="delete">🗑️</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>
